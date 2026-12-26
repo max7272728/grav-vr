@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>GRAV — Zero-G VR Sport</title>
+<script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050914;font-family:Arial,sans-serif}
+#hud{position:fixed;z-index:5;top:12px;left:12px;right:12px;color:#edf5ff;text-shadow:0 2px 6px #000;pointer-events:none}
+#hud b{font-size:18px;letter-spacing:3px}#hud p{font-size:12px;line-height:1.4;max-width:360px}
+#score{font-size:20px;font-weight:bold}.red{color:#ff526b}.blue{color:#54b8ff}
+#tip{display:inline-block;background:#07101dcc;border:1px solid #8499b6;border-radius:8px;padding:7px 9px}
+</style>
+</head>
+<body>
+<div id="hud">
+ <b>GRAV</b><p>ZERO-G VR SPORT · ARENA TEST 0.2</p>
+ <div id="score"><span class="red">RED 0</span> &nbsp;—&nbsp; <span class="blue">0 BLUE</span></div>
+ <p id="tip">Quest 2: press ENTER VR. Push off walls and obstacles with your hands. No legs, no walking.</p>
+</div>
+<a-scene background="color:#050914" fog="type:exponential;color:#08111e;density:.018"
+ renderer="antialias:true;colorManagement:true" vr-mode-ui="enabled:true"
+ webxr="referenceSpaceType:local-floor;optionalFeatures:bounded-floor">
+ <a-entity light="type:ambient;color:#9aabc5;intensity:.62"></a-entity>
+ <a-entity light="type:directional;color:#dceaff;intensity:.7" position="-3 7 4"></a-entity>
+ <a-entity light="type:point;color:#176cff;intensity:1.8;distance:20" position="0 3 -9"></a-entity>
+ <a-entity light="type:point;color:#ff244d;intensity:1.8;distance:20" position="0 3 9"></a-entity>
+
+ <!-- Compact enclosed arena: 14m wide x 8m high x 20m long -->
+ <a-box position="0 -4.1 0" width="14" height=".35" depth="20" material="color:#17263a;metalness:.5;roughness:.55"></a-box>
+ <a-box position="0 4.1 0" width="14" height=".35" depth="20" material="color:#17263a;metalness:.5;roughness:.55"></a-box>
+ <a-box position="-7.1 0 0" width=".35" height="8" depth="20" material="color:#18283d;metalness:.5;roughness:.55"></a-box>
+ <a-box position="7.1 0 0" width=".35" height="8" depth="20" material="color:#18283d;metalness:.5;roughness:.55"></a-box>
+ <a-box position="0 0 -10.1" width="14" height="8" depth=".35" material="color:#102641;metalness:.5;roughness:.55"></a-box>
+ <a-box position="0 0 10.1" width="14" height="8" depth=".35" material="color:#321a2a;metalness:.5;roughness:.55"></a-box>
+
+ <!-- Goal frames embedded into opposite end walls -->
+ <a-box position="0 0 -9.88" width="4.1" height="2.7" depth=".12" material="color:#08264c;emissive:#087cff;emissiveIntensity:1.8"></a-box>
+ <a-box position="0 0 9.88" width="4.1" height="2.7" depth=".12" material="color:#4b1022;emissive:#ff1744;emissiveIntensity:1.8"></a-box>
+ <a-box position="-2.1 0 -9.7" width=".14" height="2.9" depth=".3" material="color:#328cff;emissive:#147cff;emissiveIntensity:2"></a-box>
+ <a-box position="2.1 0 -9.7" width=".14" height="2.9" depth=".3" material="color:#328cff;emissive:#147cff;emissiveIntensity:2"></a-box>
+ <a-box position="0 1.4 -9.7" width="4.3" height=".14" depth=".3" material="color:#328cff;emissive:#147cff;emissiveIntensity:2"></a-box>
+ <a-box position="0 -1.4 -9.7" width="4.3" height=".14" depth=".3" material="color:#328cff;emissive:#147cff;emissiveIntensity:2"></a-box>
+ <a-box position="-2.1 0 9.7" width=".14" height="2.9" depth=".3" material="color:#ff4964;emissive:#ff1744;emissiveIntensity:2"></a-box>
+ <a-box position="2.1 0 9.7" width=".14" height="2.9" depth=".3" material="color:#ff4964;emissive:#ff1744;emissiveIntensity:2"></a-box>
+ <a-box position="0 1.4 9.7" width="4.3" height=".14" depth=".3" material="color:#ff4964;emissive:#ff1744;emissiveIntensity:2"></a-box>
+ <a-box position="0 -1.4 9.7" width="4.3" height=".14" depth=".3" material="color:#ff4964;emissive:#ff1744;emissiveIntensity:2"></a-box>
+ <a-text value="BLUE GOAL" position="0 1.9 -9.65" align="center" color="#78caff" width="5"></a-text>
+ <a-text value="RED GOAL" position="0 1.9 9.65" align="center" color="#ff8a9b" width="5"></a-text>
+
+ <!-- Small arena obstacles / surfaces to push off -->
+ <a-box class="obstacle" position="-3 0 -3" width="1.4" height="2.8" depth="1.4" material="color:#293c55;metalness:.65;roughness:.35"></a-box>
+ <a-box class="obstacle" position="3 0 3" width="1.4" height="2.8" depth="1.4" material="color:#293c55;metalness:.65;roughness:.35"></a-box>
+ <a-box class="obstacle" position="0 2 -1" width="3.2" height=".65" depth="1.2" material="color:#293c55;metalness:.65;roughness:.35"></a-box>
+ <a-box class="obstacle" position="0 -2 2" width="3.2" height=".65" depth="1.2" material="color:#293c55;metalness:.65;roughness:.35"></a-box>
+ <a-torus position="0 0 0" rotation="90 0 0" radius="1.1" radius-tubular=".13" material="color:#8da6c8;emissive:#447dca;emissiveIntensity:.8"></a-torus>
+
+ <!-- Glowing practice ball -->
+ <a-entity id="ball" position="0 0 -1">
+  <a-sphere radius=".32" material="color:#eaf7ff;metalness:.25;roughness:.18;emissive:#62baff;emissiveIntensity:1.5"></a-sphere>
+  <a-torus radius=".37" radius-tubular=".035" material="color:#5bbaff;emissive:#268cff;emissiveIntensity:2"></a-torus>
+  <a-entity light="type:point;color:#45aaff;intensity:.7;distance:4"></a-entity>
+ </a-entity>
+
+ <!-- Player: first-person camera plus controller hands only; intentionally no legs -->
+ <a-entity id="player" grav-push>
+  <a-entity camera position="0 1.55 0" look-controls></a-entity>
+  <!-- Floating, faceless robot avatar: torso/head only, deliberately no legs. -->
+  <a-entity id="avatarTorso" position="0 1.02 .18">
+   <a-capsule radius=".22" height=".72" material="color:#202b3b;metalness:.78;roughness:.3"></a-capsule>
+   <a-ring position="0 .08 .225" radius-inner=".17" radius-outer=".205"
+           material="color:#5bbaff;emissive:#268cff;emissiveIntensity:1.4"></a-ring>
+  </a-entity>
+  <a-entity id="avatarHead" position="0 1.58 .12">
+   <a-sphere radius=".24" material="color:#29384b;metalness:.8;roughness:.25"></a-sphere>
+   <a-box position="0 -.015 .218" width=".22" height=".035" depth=".025"
+          material="color:#61c3ff;emissive:#278cff;emissiveIntensity:2"></a-box>
+  </a-entity>
+  <a-entity id="leftHand" oculus-touch-controls="hand:left" robot-arm="side:left">
+   <a-sphere radius=".13" material="color:#dceaff;emissive:#397fff;emissiveIntensity:.5"></a-sphere>
+  </a-entity>
+  <a-entity id="rightHand" oculus-touch-controls="hand:right" robot-arm="side:right">
+   <a-sphere radius=".13" material="color:#dceaff;emissive:#397fff;emissiveIntensity:.5"></a-sphere>
+  </a-entity>
+ </a-entity>
+</a-scene>
+<script>
+
+// Long mechanical forearms follow the Quest controllers. The avatar has no legs.
+AFRAME.registerComponent('robot-arm',{
+ schema:{side:{default:'left'}},
+ init:function(){
+  this.segment=document.createElement('a-cylinder');
+  this.segment.setAttribute('radius','.105');
+  this.segment.setAttribute('height','1');
+  this.segment.setAttribute('material','color:#26364a;metalness:.82;roughness:.28');
+  this.el.sceneEl.appendChild(this.segment);
+  this.shoulder=new THREE.Vector3();
+  this.hand=new THREE.Vector3();
+  this.mid=new THREE.Vector3();
+  this.direction=new THREE.Vector3();
+  this.up=new THREE.Vector3(0,1,0);
+  this.q=new THREE.Quaternion();
+ },
+ tick:function(){
+  const rig=document.querySelector('#player');
+  if(!rig || !this.segment.object3D)return;
+  const sign=this.data.side==='left'?-1:1;
+  this.shoulder.set(sign*.29,1.23,.13);
+  rig.object3D.localToWorld(this.shoulder);
+  this.el.object3D.getWorldPosition(this.hand);
+  this.mid.copy(this.shoulder).add(this.hand).multiplyScalar(.5);
+  this.direction.copy(this.hand).sub(this.shoulder);
+  const length=Math.max(.08,this.direction.length());
+  this.segment.object3D.position.copy(this.mid);
+  this.segment.object3D.quaternion.setFromUnitVectors(this.up,this.direction.normalize());
+  this.segment.object3D.scale.set(1,length,1);
+ }
+});
+
+AFRAME.registerComponent('grav-push',{
+ schema:{push:{default:8},maxSpeed:{default:6.5},drag:{default:.994},contact:{default:.5}},
+ init:function(){this.v=new THREE.Vector3();this.prev={};this.w=new THREE.Vector3();this.handV=new THREE.Vector3();this.closest=new THREE.Vector3();this.box=new THREE.Box3();this.obstacles=[...document.querySelectorAll('.obstacle')];},
+ tick:function(t,ms){
+  if(!this.el.sceneEl.is('vr-mode'))return;
+  const dt=Math.min(ms/1000,.035);if(!dt)return;
+  for(const id of ['leftHand','rightHand']){
+   const hand=document.getElementById(id);if(!hand)continue;
+   hand.object3D.getWorldPosition(this.w);const now=this.w.clone(),old=this.prev[id];
+   if(old){
+    this.handV.copy(now).sub(old).multiplyScalar(1/dt);
+    let best=Infinity,n=null;
+    for(const o of this.obstacles){
+     this.box.setFromObject(o.object3D);this.closest.copy(now).clamp(this.box.min,this.box.max);
+     const d=now.distanceTo(this.closest);if(d<best){best=d;n=now.clone().sub(this.closest);}
+    }
+    const p=now, walls=[
+     [Math.abs(p.x-6.75),new THREE.Vector3(-1,0,0)],[Math.abs(p.x+6.75),new THREE.Vector3(1,0,0)],
+     [Math.abs(p.y-3.75),new THREE.Vector3(0,-1,0)],[Math.abs(p.y+3.75),new THREE.Vector3(0,1,0)],
+     [Math.abs(p.z-9.75),new THREE.Vector3(0,0,-1)],[Math.abs(p.z+9.75),new THREE.Vector3(0,0,1)]
+    ];
+    for(const c of walls)if(c[0]<best){best=c[0];n=c[1];}
+    if(best<this.data.contact&&n){
+     if(n.lengthSq()<.01)n.set(0,1,0);else n.normalize();
+     const into=this.handV.dot(n);
+     if(into<-.15)this.v.addScaledVector(n,Math.min(4.5,-into*.14)*this.data.push/8);
+    }
+   }
+   this.prev[id]=now;
+  }
+  const speed=this.v.length();if(speed>this.data.maxSpeed)this.v.multiplyScalar(this.data.maxSpeed/speed);
+  this.el.object3D.position.addScaledVector(this.v,dt);
+  this.v.multiplyScalar(Math.pow(this.data.drag,dt*60));
+  this.el.object3D.position.x=THREE.MathUtils.clamp(this.el.object3D.position.x,-6.2,6.2);
+  this.el.object3D.position.y=THREE.MathUtils.clamp(this.el.object3D.position.y,-3.2,3.2);
+  this.el.object3D.position.z=THREE.MathUtils.clamp(this.el.object3D.position.z,-9.2,9.2);
+ }
+});
+document.querySelector('a-scene').addEventListener('enter-vr',()=>{
+ document.querySelector('#tip').textContent='Push off the walls and obstacles with your hands to drift. Compact arena. No legs or joystick walking. Multiplayer and ball scoring are later updates.';
+});
+</script>
+</body>
+</html>
